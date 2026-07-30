@@ -1,0 +1,11 @@
+# Docs de pilotage internes au vault : suivies par le repo du vault, pas par le repo public
+CLAUDE.md
+AGENTS.md
+IDEA.md
+BRAINSTORMING.md
+SPECS.md
+PLAN.md
+JOURNAL.md
+.env
+
+.DS_Store

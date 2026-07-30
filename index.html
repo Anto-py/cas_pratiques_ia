@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cas pratiques RGPD et AI Act · tirage au sort</title>
+<link rel="stylesheet" href="retro-base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-frame">
+    <header class="header-band">
+      <div>
+        <h1 class="page-title">Cas pratiques</h1>
+        <p class="page-subtitle">RGPD et AI Act · tirage au sort</p>
+      </div>
+      <span class="badge-seq">Module 7 · H1 et H2</span>
+    </header>
+
+    <div class="stage">
+      <div class="deck idle" id="deck">
+        <div class="card"><div class="card-face card-back"></div><div class="card-face card-front"><span class="num"></span><span class="name"></span><span class="deco">⚖</span></div></div>
+        <div class="card"><div class="card-face card-back"></div><div class="card-face card-front"><span class="num"></span><span class="name"></span><span class="deco">⚖</span></div></div>
+        <div class="card"><div class="card-face card-back"></div><div class="card-face card-front"><span class="num"></span><span class="name"></span><span class="deco">⚖</span></div></div>
+        <div class="card"><div class="card-face card-back"></div><div class="card-face card-front"><span class="num"></span><span class="name"></span><span class="deco">⚖</span></div></div>
+        <div class="card"><div class="card-face card-back"></div><div class="card-face card-front"><span class="num"></span><span class="name"></span><span class="deco">⚖</span></div></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="retro-btn-pill" id="drawBtn">
+        <span class="label">Tirer un cas</span>
+        <span class="icon">🎴</span>
+      </button>
+      <button class="retro-btn-pill secondary" id="resetBtn">
+        <span class="label">Réinitialiser le paquet</span>
+        <span class="icon">↻</span>
+      </button>
+    </div>
+
+    <p class="counter">Cartes restantes : <span id="remaining">10</span> / <span id="total">10</span></p>
+
+    <article class="case-panel" id="casePanel" aria-live="polite">
+      <header class="case-header">
+        <span class="case-num-badge" id="caseNumBadge"></span>
+        <h2 class="case-title" id="caseTitle"></h2>
+        <span class="case-name-tag" id="caseNameTag"></span>
+      </header>
+      <div class="case-body" id="caseBody"></div>
+      <div class="case-question">
+        <span class="label">La question</span>
+        <p id="caseQuestion"></p>
+      </div>
+      <div class="case-actions">
+        <button class="retro-btn-pill" id="copyBtn">
+          <span class="label">Copier le cas</span>
+          <span class="icon">📋</span>
+        </button>
+      </div>
+    </article>
+
+    <p class="page-note">
+      Les dix situations viennent du fichier de cours « Module 7 - Cas pratiques RGPD et AI Act.md », droit vérifié le 30 juillet 2026.
+      Cette page ne diffuse que la situation et la question : ce que dit le droit et ce qui reste flou arrivent en H3, sur papier.
+    </p>
+  </div>
+
+  <div class="toast" id="toast">Copié dans le presse-papier</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
