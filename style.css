@@ -177,6 +177,43 @@
 }
 .counter span { color: var(--retro-orange); font-size: 1.1rem; }
 
+/* ====== Jetons d'état des dix cas ======
+   Purement indicatif : quels numéros sont déjà partis, sans avoir à
+   tenir le compte au tableau. Aucun jeton n'est cliquable. */
+.tokens {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 14px;
+}
+.tokens li {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border: 2px solid var(--retro-teal);
+  color: var(--retro-teal);
+  background: var(--retro-paper);
+  transition: background 300ms ease, color 300ms ease, border-color 300ms ease;
+}
+/* Cas déjà tiré */
+.tokens li.out {
+  background: var(--retro-orange);
+  border-color: var(--retro-orange);
+  color: var(--retro-paper);
+}
+/* Le dernier sorti, pour le retrouver d'un coup d'œil */
+.tokens li.last {
+  box-shadow: 0 0 0 3px var(--retro-jaune);
+}
+
 /* ====== Panneau du cas ====== */
 .case-panel {
   margin-top: 40px;

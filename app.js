@@ -18,6 +18,7 @@ const caseNameTag = document.getElementById('caseNameTag');
 const caseBody = document.getElementById('caseBody');
 const caseQuestion = document.getElementById('caseQuestion');
 const copyBtn = document.getElementById('copyBtn');
+const tokensEl = document.getElementById('tokens');
 const toast = document.getElementById('toast');
 
 function loadDrawn() {
@@ -38,10 +39,31 @@ function getRemaining() {
   return CASES.filter(c => !drawn.has(c.n));
 }
 
+/* Les dix jetons, indicatifs et non cliquables : ils disent quels
+   numéros sont partis, pour ne pas avoir à en tenir le compte au
+   tableau quand les groupes repassent en H2. */
+function renderTokens() {
+  tokensEl.innerHTML = '';
+  CASES.forEach(c => {
+    const li = document.createElement('li');
+    const num = String(c.n).padStart(2, '0');
+    li.textContent = num;
+    const sorti = drawn.has(c.n);
+    if (sorti) li.classList.add('out');
+    if (lastCase && lastCase.n === c.n) li.classList.add('last');
+    li.title = sorti
+      ? `Cas ${num} · ${c.name}, déjà tiré`
+      : `Cas ${num}, encore dans le paquet`;
+    li.setAttribute('aria-label', li.title);
+    tokensEl.appendChild(li);
+  });
+}
+
 function updateCounter() {
   const r = getRemaining().length;
   remainingEl.textContent = r;
   totalEl.textContent = CASES.length;
+  renderTokens();
   if (r === 0) {
     drawBtn.disabled = true;
     drawBtn.querySelector('.label').textContent = 'Paquet épuisé';
